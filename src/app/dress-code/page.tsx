@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Check, Sparkles } from "lucide-react";
+
+import { ChapterHeading } from "@/components/chapter-heading";
+import { ChapterPager } from "@/components/chapter-pager";
+import { telegramChatUrl } from "@/lib/event";
+
+export const metadata: Metadata = {
+  title: "Глава II · Дресс-код",
+  description:
+    "Тематика праздника в стиле «Джентльменов»: твид, бархат, изумруд и латунь. Референсы образов для джентльменов и леди.",
+};
+
+const gentlemen = [
+  "Твидовый пиджак или костюм-двойка",
+  "Рубашка: белая, изумрудная или в тонкую полоску",
+  "Галстук-бабочка или тёмный галстук — по желанию",
+  "Карманная платок, запонки и другие латунные мелочи",
+];
+
+const ladies = [
+  "Вечернее платье: изумруд, бордо, чёрный или золото",
+  "Бархат, атлас и кружево — приветствуются",
+  "Кольца, серьги, винтажная бижутерия",
+  "Каблук устойчивый: часть вечера пройдёт у бассейна",
+];
+
+export default function DressCodePage() {
+  return (
+    <div className="flex flex-col">
+      <ChapterHeading
+        numeral="II"
+        title="Дресс-код и атмосфера"
+        lead="Вечер в стиле сериала «Джентльмены»: дорогая простота, тёмный изумруд, латунь и самоирония. Серьёзно — только про удобство."
+      />
+
+      <section className="container grid gap-8 pb-16 lg:grid-cols-2 lg:gap-12">
+        <div className="card-frame overflow-hidden">
+          <div className="relative aspect-[4/3]">
+            <Image
+              src="/dress-men.webp"
+              alt="Джентльменский образ: твид, бабочка, изумрудные тона"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-8 md:p-10">
+            <p className="text-xs uppercase tracking-[0.28em] text-brass">
+              Джентльменам
+            </p>
+            <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
+              Твид и бабочка
+            </h2>
+            <ul className="mt-6 space-y-3">
+              {gentlemen.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
+                >
+                  <Check className="mt-0.5 size-4 shrink-0 text-brass" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="card-frame overflow-hidden">
+          <div className="relative aspect-[4/3]">
+            <Image
+              src="/dress-ladies.webp"
+              alt="Дамский образ: бархатное платье, винтажная бижутерия"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-8 md:p-10">
+            <p className="text-xs uppercase tracking-[0.28em] text-brass">
+              Леди
+            </p>
+            <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
+              Бархат и изумруд
+            </h2>
+            <ul className="mt-6 space-y-3">
+              {ladies.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
+                >
+                  <Check className="mt-0.5 size-4 shrink-0 text-brass" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="container grid gap-8 pb-16 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+        <div className="card-frame overflow-hidden">
+          <div className="relative aspect-[16/9]">
+            <Image
+              src="/decor.webp"
+              alt="Украшение зала: изумрудный бархат, латунь, свечи"
+              fill
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-8 md:p-10">
+            <p className="text-xs uppercase tracking-[0.28em] text-brass">
+              Атмосфера
+            </p>
+            <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
+              Как будет выглядеть вечер
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Тёмный зал, свечи, латунные подсвечники и джаз в исполнении
+              винилового проигрывателя. Столы — с зелёным сукном и карточками
+              с именами, как в клубе, куда пускают только своих. Фотозона с
+              бархатным креслом и табличкой «Гентльменс Клаб».
+            </p>
+          </div>
+        </div>
+
+        <div className="card-frame flex flex-col p-8 md:p-10">
+          <Sparkles className="size-5 text-brass" />
+          <h2 className="mt-5 font-display text-2xl text-foreground">
+            Небольшая просьба
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Хотите прийти в образе «понаглее» — кепка-восьмиклинка, трость,
+            нестандартный акцент? Делайте. Это в духе вечера. Если сомневаетесь,
+            что сочетается с темой, — напишите Арине, подскажет.
+          </p>
+          <a
+            href={telegramChatUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex items-center gap-2 text-sm text-brass-bright underline-offset-4 hover:underline"
+          >
+            Обсудить образ в Telegram
+          </a>
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            Дальше —{" "}
+            <Link
+              href="/essentials"
+              className="text-brass-bright underline-offset-4 hover:underline"
+            >
+              что взять с собой
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <ChapterPager currentHref="/dress-code" />
+    </div>
+  );
+}

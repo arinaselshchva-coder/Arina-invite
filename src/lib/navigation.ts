@@ -40,3 +40,6 @@ export const chapters: Chapter[] = [
 export const navChapters = chapters.filter(
   (chapter) => chapter.href !== "/rsvp"
 );
+
+export const rsvpChapter =
+  chapters.find((chapter) => chapter.href === "/rsvp") ?? chapters[0];

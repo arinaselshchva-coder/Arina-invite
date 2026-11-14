@@ -1,0 +1,262 @@
+"use client";
+
+import { useMemo, useState, type FormEvent } from "react";
+import { Send } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import { rsvpDeepLink } from "@/lib/event";
+import { cn } from "@/lib/utils";
+
+const attendanceOptions = [
+  { value: "yes", label: "Буду" },
+  { value: "plus-one", label: "Буду с парой" },
+  { value: "no", label: "К сожалению, не смогу" },
+];
+
+const foodOptions = ["Мясо", "Рыба", "Вегетарианское", "Всё подряд"];
+
+const drinkOptions = [
+  "Красное вино",
+  "Белое вино",
+  "Виски",
+  "Джин-тоник",
+  "Безалкогольное",
+];
+
+const stayOptions = [
+  { value: "stay", label: "Останусь с ночёвкой" },
+  { value: "no-stay", label: "Без ночёвки, вернусь домой" },
+  { value: "unsure", label: "Пока не решил(а)" },
+];
+
+function toggle(list: string[], value: string) {
+  return list.includes(value)
+    ? list.filter((item) => item !== value)
+    : [...list, value];
+}
+
+export function RsvpForm() {
+  const [name, setName] = useState("");
+  const [attendance, setAttendance] = useState<string>("");
+  const [food, setFood] = useState<string[]>([]);
+  const [drinks, setDrinks] = useState<string[]>([]);
+  const [stay, setStay] = useState<string>("no-stay");
+  const [wishes, setWishes] = useState("");
+  const [questions, setQuestions] = useState("");
+
+  const message = useMemo(() => {
+    const attending = attendanceOptions.find((item) => item.value === attendance);
+    const staying = stayOptions.find((item) => item.value === stay);
+    const lines = [
+      `Привет, Арина! Это ${name.trim() || "…"}. Ответ на приглашение на 20 декабря:`,
+      "",
+      `• Присутствие: ${attending ? attending.label : "…"}`,
+    ];
+    if (attendance !== "no") {
+      lines.push(
+        `• Еда: ${food.length ? food.join(", ") : "не выбрал(а)"}`,
+        `• Напитки: ${drinks.length ? drinks.join(", ") : "не выбрал(а)"}`,
+        `• Ночёвка: ${staying ? staying.label : "…"}`
+      );
+    }
+    if (wishes.trim()) lines.push(`• Пожелания: ${wishes.trim()}`);
+    if (questions.trim()) lines.push(`• Вопросы: ${questions.trim()}`);
+    return lines.join("\n");
+  }, [attendance, drinks, food, name, questions, stay, wishes]);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!name.trim()) {
+      toast.error("Напишите, как вас зовут — Арина должна узнать гостя.");
+      return;
+    }
+    if (!attendance) {
+      toast.error("Подскажите, сможете ли прийти.");
+      return;
+    }
+    window.open(rsvpDeepLink(message), "_blank", "noopener,noreferrer");
+    toast.success("Анкета собрана — осталось отправить сообщение Арине.");
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="card-frame p-8 md:p-10">
+      <fieldset className="flex flex-col gap-3">
+        <legend className="text-xs uppercase tracking-[0.28em] text-brass">
+          1 · Гость
+        </legend>
+        <Label htmlFor="guest-name" className="mt-2 text-sm text-foreground">
+          Имя и фамилия
+        </Label>
+        <Input
+          id="guest-name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Например, Артём Блейн"
+          autoComplete="name"
+          className="h-11 border-input bg-background/60"
+        />
+      </fieldset>
+
+      <Separator className="my-8 bg-brass/15" />
+
+      <fieldset className="flex flex-col gap-4">
+        <legend className="text-xs uppercase tracking-[0.28em] text-brass">
+          2 · Присутствие
+        </legend>
+        <RadioGroup
+          value={attendance}
+          onValueChange={setAttendance}
+          className="gap-3"
+        >
+          {attendanceOptions.map((option) => (
+            <Label
+              key={option.value}
+              htmlFor={`attendance-${option.value}`}
+              className={cn(
+                "flex cursor-pointer items-center gap-3 border border-brass/20 px-4 py-3 text-sm text-foreground/85 transition-colors hover:border-brass/50 hover:bg-brass/5",
+                attendance === option.value && "border-brass/60 bg-brass/10"
+              )}
+            >
+              <RadioGroupItem
+                id={`attendance-${option.value}`}
+                value={option.value}
+              />
+              {option.label}
+            </Label>
+          ))}
+        </RadioGroup>
+      </fieldset>
+
+      {attendance !== "" && attendance !== "no" ? (
+        <>
+          <Separator className="my-8 bg-brass/15" />
+
+          <fieldset className="flex flex-col gap-4">
+            <legend className="text-xs uppercase tracking-[0.28em] text-brass">
+              3 · Еда
+            </legend>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {foodOptions.map((option) => (
+                <Label
+                  key={option}
+                  className="flex cursor-pointer items-center gap-3 border border-brass/20 px-4 py-3 text-sm text-foreground/85 transition-colors hover:border-brass/50 hover:bg-brass/5"
+                >
+                  <Checkbox
+                    checked={food.includes(option)}
+                    onCheckedChange={() => setFood(toggle(food, option))}
+                  />
+                  {option}
+                </Label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-8 flex flex-col gap-4">
+            <legend className="text-xs uppercase tracking-[0.28em] text-brass">
+              4 · Напитки
+            </legend>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {drinkOptions.map((option) => (
+                <Label
+                  key={option}
+                  className="flex cursor-pointer items-center gap-3 border border-brass/20 px-4 py-3 text-sm text-foreground/85 transition-colors hover:border-brass/50 hover:bg-brass/5"
+                >
+                  <Checkbox
+                    checked={drinks.includes(option)}
+                    onCheckedChange={() => setDrinks(toggle(drinks, option))}
+                  />
+                  {option}
+                </Label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-8 flex flex-col gap-4">
+            <legend className="text-xs uppercase tracking-[0.28em] text-brass">
+              5 · Ночёвка
+            </legend>
+            <RadioGroup value={stay} onValueChange={setStay} className="gap-3">
+              {stayOptions.map((option) => (
+                <Label
+                  key={option.value}
+                  htmlFor={`stay-${option.value}`}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 border border-brass/20 px-4 py-3 text-sm text-foreground/85 transition-colors hover:border-brass/50 hover:bg-brass/5",
+                    stay === option.value && "border-brass/60 bg-brass/10"
+                  )}
+                >
+                  <RadioGroupItem id={`stay-${option.value}`} value={option.value} />
+                  {option.label}
+                </Label>
+              ))}
+            </RadioGroup>
+          </fieldset>
+        </>
+      ) : null}
+
+      <Separator className="my-8 bg-brass/15" />
+
+      <fieldset className="flex flex-col gap-5">
+        <legend className="text-xs uppercase tracking-[0.28em] text-brass">
+          {attendance === "no" ? "3" : "6"} · Пожелания и вопросы
+        </legend>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="wishes" className="text-sm text-foreground">
+            Пожелания к празднику
+          </Label>
+          <Textarea
+            id="wishes"
+            value={wishes}
+            onChange={(event) => setWishes(event.target.value)}
+            placeholder="Музыка, тосты, аллергии — всё, что стоит знать заранее"
+            rows={3}
+            className="bg-background/60"
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="questions" className="text-sm text-foreground">
+            Дополнительные вопросы
+          </Label>
+          <Textarea
+            id="questions"
+            value={questions}
+            onChange={(event) => setQuestions(event.target.value)}
+            placeholder="Трансфер, тайминг, детали дресс-кода…"
+            rows={3}
+            className="bg-background/60"
+          />
+        </div>
+      </fieldset>
+
+      <Separator className="my-8 bg-brass/15" />
+
+      <div className="rounded-sm border border-brass/20 bg-background/50 p-5">
+        <p className="text-xs uppercase tracking-[0.24em] text-brass">
+          Предпросмотр сообщения
+        </p>
+        <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+          {message}
+        </p>
+      </div>
+
+      <Button
+        type="submit"
+        size="lg"
+        className="mt-8 h-12 w-full font-display text-sm uppercase tracking-[0.14em] sm:w-auto sm:px-10"
+      >
+        <Send />
+        Отправить Арине в Telegram
+      </Button>
+      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+        Кнопка откроет чат с готовым текстом — останется нажать «отправить».
+      </p>
+    </form>
+  );
+}
