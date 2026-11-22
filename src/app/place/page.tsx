@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 const schedule = [
-  { time: "16:00", title: "Сбор гостей", note: "welcome-напитки и знакомство" },
+  { time: "16:30", title: "Сбор гостей", note: "welcome-напитки и знакомство" },
   { time: "17:00", title: "Банкет", note: "поздравления, программа и горячее" },
   { time: "19:00", title: "Спа-зона", note: "бассейн, хамам и зона отдыха" },
   { time: "22:00", title: "Финал вечера", note: "тост и фотография всех гостей" },
@@ -32,7 +32,7 @@ export default function PlacePage() {
       <ChapterHeading
         numeral="I"
         title="Место и время"
-        lead="Всё решено: старый добрый «Городок» под Кохмой. Один адрес, одна дата и никакого дресс-кода на входе — кроме хорошего настроения."
+        lead="Всё решено: старый добрый «Городок» в графстве Кохма. Один адрес, одна дата и никакого дресс-кода на входе — кроме хорошего настроения."
       />
 
       <section className="container grid gap-8 pb-16 lg:grid-cols-2 lg:gap-12">
@@ -56,9 +56,8 @@ export default function PlacePage() {
           <Separator className="my-8 bg-brass/20" />
 
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Спа-комплекс с закрытой территорией: бассейн, хамам и отдельный
-            зал для банкета. Припарковаться можно прямо у входа — свободных
-            мест хватит всем.
+            Отель с закрытой территорией, припарковаться можно прямо у
+            входа — свободных мест хватит всем.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

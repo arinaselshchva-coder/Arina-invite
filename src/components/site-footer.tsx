@@ -92,7 +92,7 @@ export function SiteFooter() {
       <div className="container flex flex-col gap-2 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <span>© Арина · {eventDate} · г. Кохма</span>
         <span className="font-display italic tracking-wide">
-          Джентльмены не опаздывают к 16:00
+          Джентльмены не опаздывают к 16:30
         </span>
       </div>
     </footer>
