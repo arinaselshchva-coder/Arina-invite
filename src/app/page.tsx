@@ -8,7 +8,6 @@ import {
   eventDate,
   eventTime,
   telegramChatUrl,
-  venueName,
 } from "@/lib/event";
 
 export default function HomePage() {
@@ -79,8 +78,9 @@ export default function HomePage() {
               <dt className="flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-brass">
                 <MapPin className="size-3.5" /> Место
               </dt>
-              <dd className="mt-2 font-display text-lg text-foreground">
-                {venueName}
+              <dd className="mt-2 font-display text-lg leading-snug text-foreground">
+                Старинный особняк на территории отеля «Городок» в графстве
+                Кохма
               </dd>
             </div>
             <div className="bg-background/85 p-5 backdrop-blur">
@@ -88,7 +88,7 @@ export default function HomePage() {
                 <Send className="size-3.5" /> Ответ
               </dt>
               <dd className="mt-2 font-display text-lg text-foreground">
-                До 15 декабря
+                До 5 декабря
               </dd>
             </div>
           </dl>
