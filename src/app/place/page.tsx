@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 const schedule = [
   { time: "16:00", title: "Сбор гостей", note: "welcome-напитки и знакомство" },
-  { time: "17:00", title: "Банкет", note: "поздравления и горячее" },
+  { time: "17:00", title: "Банкет", note: "поздравления, программа и горячее" },
   { time: "19:00", title: "Спа-зона", note: "бассейн, хамам и зона отдыха" },
   { time: "22:00", title: "Финал вечера", note: "тост и фотография всех гостей" },
 ];
@@ -113,17 +113,22 @@ export default function PlacePage() {
 
           <div className="card-frame flex items-start gap-4 p-8 md:p-10">
             <Sparkles className="mt-1 size-5 shrink-0 text-brass" />
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              <span className="font-display text-base text-foreground">
-                Детали, которые важно знать:{" "}
-              </span>
-              купальники и всё для спа-зоны — на{" "}
-              <a href="/essentials" className="text-brass-bright underline-offset-4 hover:underline">
-                странице «Что взять с собой»
-              </a>
-              . Если едете с пересадкой или нужен трансфер — напишите Арине
-              заранее, договоримся.
-            </p>
+            <div>
+              <p className="font-display text-base text-foreground">
+                Детали, которые важно знать:
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Купальники и всё для спа-зоны — на{" "}
+                <a
+                  href="/essentials"
+                  className="text-brass-bright underline-offset-4 hover:underline"
+                >
+                  странице «Что взять с собой»
+                </a>
+                . Если едете с пересадкой или нужен трансфер — напишите Арине
+                заранее, договоримся.
+              </p>
+            </div>
           </div>
         </div>
       </section>
