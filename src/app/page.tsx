@@ -88,7 +88,7 @@ export default function HomePage() {
                 <Send className="size-3.5" /> Ответ
               </dt>
               <dd className="mt-2 font-display text-lg text-foreground">
-                До 5 декабря
+                До 3 декабря
               </dd>
             </div>
           </dl>
