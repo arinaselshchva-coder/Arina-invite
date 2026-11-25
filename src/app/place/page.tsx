@@ -19,12 +19,24 @@ export const metadata: Metadata = {
   description: `${venueName}, ${venueAddress}. ${eventDate}, сбор гостей в ${eventTime}.`,
 };
 
-const schedule = [
+type ScheduleItem = {
+  time: string;
+  title: string;
+  note?: string;
+  noteHref?: string;
+};
+
+const schedule: ScheduleItem[] = [
   { time: "16:30", title: "Сбор гостей", note: "welcome-напитки, знакомство, закуски" },
   { time: "18:00", title: "Основная часть вечера", note: "поздравления, программа и горячее" },
   { time: "22:00", title: "Финал вечера", note: "торт и завершение официальной части" },
   { time: "8:30", title: "Подъём", note: "для тех, кто останется с ночёвкой" },
-  { time: "9:30–12:00", title: "Спа" },
+  {
+    time: "9:30–12:00",
+    title: "Спа",
+    note: "Что взять с собой — смотрите в третьей главе",
+    noteHref: "/essentials",
+  },
 ];
 
 export default function PlacePage() {
@@ -103,9 +115,18 @@ export default function PlacePage() {
                       {item.title}
                     </span>
                     {item.note ? (
-                      <span className="mt-1 block text-sm text-muted-foreground">
-                        {item.note}
-                      </span>
+                      item.noteHref ? (
+                        <a
+                          href={item.noteHref}
+                          className="mt-1 block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-brass-bright hover:underline"
+                        >
+                          {item.note}
+                        </a>
+                      ) : (
+                        <span className="mt-1 block text-sm text-muted-foreground">
+                          {item.note}
+                        </span>
+                      )
                     ) : null}
                   </span>
                 </li>
