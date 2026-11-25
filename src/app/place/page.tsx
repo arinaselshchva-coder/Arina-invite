@@ -23,6 +23,8 @@ const schedule = [
   { time: "16:30", title: "Сбор гостей", note: "welcome-напитки, знакомство, закуски" },
   { time: "18:00", title: "Основная часть вечера", note: "поздравления, программа и горячее" },
   { time: "22:00", title: "Финал вечера", note: "торт и завершение официальной части" },
+  { time: "8:30", title: "Подъём", note: "для тех, кто останется с ночёвкой" },
+  { time: "9:30–12:00", title: "Спа" },
 ];
 
 export default function PlacePage() {
@@ -93,16 +95,18 @@ export default function PlacePage() {
             <ol className="mt-6 space-y-6">
               {schedule.map((item) => (
                 <li key={item.time} className="flex gap-6">
-                  <span className="w-16 shrink-0 font-display text-xl text-brass-bright">
+                  <span className="min-w-16 shrink-0 font-display text-xl text-brass-bright">
                     {item.time}
                   </span>
                   <span>
                     <span className="block font-display text-lg text-foreground">
                       {item.title}
                     </span>
-                    <span className="mt-1 block text-sm text-muted-foreground">
-                      {item.note}
-                    </span>
+                    {item.note ? (
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {item.note}
+                      </span>
+                    ) : null}
                   </span>
                 </li>
               ))}
