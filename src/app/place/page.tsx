@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   description: `${venueName}, ${venueAddress}. ${eventDate}, сбор гостей в ${eventTime}.`,
 };
 
-const schedule = [
+const schedule: { time: string; title: string; note?: string }[] = [
   { time: "16:30", title: "Сбор гостей", note: "welcome-напитки, знакомство, закуски" },
   { time: "18:00", title: "Основная часть вечера", note: "поздравления, программа и горячее" },
-  { time: "19:00", title: "Спа-зона", note: "бассейн, хамам и зона отдыха" },
+  { time: "19:00", title: "Спа-зона" },
   { time: "22:00", title: "Финал вечера", note: "тост и фотография всех гостей" },
 ];
 
@@ -101,9 +101,11 @@ export default function PlacePage() {
                     <span className="block font-display text-lg text-foreground">
                       {item.title}
                     </span>
-                    <span className="mt-1 block text-sm text-muted-foreground">
-                      {item.note}
-                    </span>
+                    {item.note && (
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {item.note}
+                      </span>
+                    )}
                   </span>
                 </li>
               ))}
