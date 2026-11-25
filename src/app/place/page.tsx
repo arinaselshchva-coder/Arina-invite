@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, MapPin, Navigation, Sparkles } from "lucide-react";
+import { Clock, MapPin, Navigation } from "lucide-react";
 
 import { ChapterHeading } from "@/components/chapter-heading";
 import { ChapterPager } from "@/components/chapter-pager";
@@ -134,25 +134,6 @@ export default function PlacePage() {
             </ol>
           </div>
 
-          <div className="card-frame flex items-start gap-4 p-8 md:p-10">
-            <Sparkles className="mt-1 size-5 shrink-0 text-brass" />
-            <div>
-              <p className="font-display text-base text-foreground">
-                Детали, которые важно знать:
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Купальники и всё для спа-зоны — на{" "}
-                <a
-                  href="/essentials"
-                  className="text-brass-bright underline-offset-4 hover:underline"
-                >
-                  странице «Что взять с собой»
-                </a>
-                . Если едете с пересадкой или нужен трансфер — напишите Арине
-                заранее, договоримся.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
