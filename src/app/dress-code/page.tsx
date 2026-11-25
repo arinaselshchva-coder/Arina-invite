@@ -52,7 +52,7 @@ export default function DressCodePage() {
               Джентльменам
             </p>
             <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
-              Твид и бабочка
+              Классика в стиле Old Money
             </h2>
             <ul className="mt-6 space-y-3">
               {gentlemen.map((item) => (
