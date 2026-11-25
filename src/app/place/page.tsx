@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const schedule = [
   { time: "16:30", title: "Сбор гостей", note: "welcome-напитки, знакомство, закуски" },
   { time: "18:00", title: "Основная часть вечера", note: "поздравления, программа и горячее" },
-  { time: "22:00", title: "Финал вечера", note: "тост и фотография всех гостей" },
+  { time: "22:00", title: "Финал вечера", note: "торт и завершение официальной части" },
 ];
 
 export default function PlacePage() {
