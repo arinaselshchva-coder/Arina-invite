@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 import { ChapterHeading } from "@/components/chapter-heading";
 import { ChapterPager } from "@/components/chapter-pager";
-import { telegramChatUrl } from "@/lib/event";
 
 export const metadata: Metadata = {
   title: "Глава II · Дресс-код",
@@ -100,7 +98,7 @@ export default function DressCodePage() {
         </div>
       </section>
 
-      <section className="container grid gap-8 pb-16 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+      <section className="container pb-16">
         <div className="card-frame overflow-hidden">
           <div className="relative aspect-[16/9]">
             <Image
@@ -118,43 +116,13 @@ export default function DressCodePage() {
             <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
               Как будет выглядеть вечер
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Продуманные эстетические детали, свечи, реквизит в духе
               английской модной аристократии, именные карточки — как в клубе,
               куда пускают только своих. Фотозона и джаз на фоне — всё это
               создаст атмосферу вечера, который запомнится на долгие годы.
             </p>
           </div>
-        </div>
-
-        <div className="card-frame flex flex-col p-8 md:p-10">
-          <Sparkles className="size-5 text-brass" />
-          <h2 className="mt-5 font-display text-2xl text-foreground">
-            Небольшая просьба
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Хотите прийти в образе «понаглее» — кепка-восьмиклинка, трость,
-            нестандартный акцент? Делайте. Это в духе вечера. Если сомневаетесь,
-            что сочетается с темой, — напишите Арине, подскажет.
-          </p>
-          <a
-            href={telegramChatUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-sm text-brass-bright underline-offset-4 hover:underline"
-          >
-            Обсудить образ в Telegram
-          </a>
-          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-            Дальше —{" "}
-            <Link
-              href="/essentials"
-              className="text-brass-bright underline-offset-4 hover:underline"
-            >
-              что взять с собой
-            </Link>
-            .
-          </p>
         </div>
       </section>
 
