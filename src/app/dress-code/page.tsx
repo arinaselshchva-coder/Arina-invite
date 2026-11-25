@@ -83,7 +83,7 @@ export default function DressCodePage() {
               Леди
             </p>
             <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
-              Бархат и изумруд
+              Вечерняя роскошь
             </h2>
             <ul className="mt-6 space-y-3">
               {ladies.map((item) => (
