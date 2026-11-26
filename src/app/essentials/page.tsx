@@ -136,18 +136,27 @@ export default function EssentialsPage() {
       <section className="container pb-16">
         <div className="card-frame flex flex-col items-center gap-4 p-10 text-center">
           <p className="font-display text-2xl text-foreground md:text-3xl">
-            Список собран? Значит, пора ответить.
+            Список собран? Загляните в вишлист или ответьте.
           </p>
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-            В следующей главе — короткая анкета гостя: еда, напитки, ночёвка и
-            ваши пожелания. Это поможет собрать вечер под каждого.
+            Дальше две короткие главы: идеи для подарка и анкета гостя — еда,
+            напитки, ночёвка и ваши пожелания. Это поможет собрать вечер под
+            каждого.
           </p>
-          <Link
-            href="/rsvp"
-            className="mt-2 border border-brass/40 px-6 py-3 font-display text-sm uppercase tracking-[0.14em] text-brass-bright transition-colors hover:bg-brass/10"
-          >
-            Перейти к анкете
-          </Link>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/wishlist"
+              className="border border-brass/40 px-6 py-3 font-display text-sm uppercase tracking-[0.14em] text-brass-bright transition-colors hover:bg-brass/10"
+            >
+              Открыть вишлист
+            </Link>
+            <Link
+              href="/rsvp"
+              className="px-6 py-3 font-display text-sm uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              Перейти к анкете
+            </Link>
+          </div>
         </div>
       </section>
 

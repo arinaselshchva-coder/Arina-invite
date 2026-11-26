@@ -7,7 +7,7 @@ import { RsvpForm } from "@/components/rsvp-form";
 import { eventDate, eventTime, telegramChatUrl } from "@/lib/event";
 
 export const metadata: Metadata = {
-  title: "Глава IV · Анкета гостя",
+  title: "Глава V · Анкета гостя",
   description: `Ответ на приглашение: присутствие, еда, напитки, ночёвка и пожелания. ${eventDate}, сбор в ${eventTime}.`,
 };
 
@@ -15,7 +15,7 @@ export default function RsvpPage() {
   return (
     <div className="flex flex-col">
       <ChapterHeading
-        numeral="IV"
+        numeral="V"
         title="Анкета гостя"
         lead="Последняя глава — самая короткая. Несколько вопросов, и Арина соберёт стол, напитки и спа-расписание под каждого гостя."
       />
@@ -73,10 +73,10 @@ export default function RsvpPage() {
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {eventDate}, сбор гостей к {eventTime}. Список вещей — в{" "}
               <a
-                href="/essentials"
+                href="/wishlist"
                 className="text-brass-bright underline-offset-4 hover:underline"
               >
-                главе III
+                главе IV
               </a>
               .
             </p>

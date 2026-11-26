@@ -30,6 +30,13 @@ export const chapters: Chapter[] = [
   },
   {
     numeral: "IV",
+    href: "/wishlist",
+    short: "Вишлист",
+    title: "Вишлист",
+    blurb: "Идеи для подарка в списке Арины — выбирайте, не гадая.",
+  },
+  {
+    numeral: "V",
     href: "/rsvp",
     short: "Анкета",
     title: "Анкета гостя",

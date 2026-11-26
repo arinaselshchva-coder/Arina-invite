@@ -103,7 +103,7 @@ export default function HomePage() {
               Содержание
             </p>
             <h2 className="font-display text-3xl text-foreground md:text-4xl">
-              Четыре главы перед праздником
+              Пять глав перед праздником
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
               Пролистайте главы по порядку — ознакомьтесь с планами на вечер и
