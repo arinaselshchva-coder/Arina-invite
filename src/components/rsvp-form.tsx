@@ -45,6 +45,7 @@ function toggle(list: string[], value: string) {
 export function RsvpForm() {
   const [name, setName] = useState("");
   const [attendance, setAttendance] = useState<string>("");
+  const [unsureNote, setUnsureNote] = useState("");
   const [food, setFood] = useState<string[]>([]);
   const [drinks, setDrinks] = useState<string[]>([]);
   const [stay, setStay] = useState<string>("no-stay");
@@ -54,10 +55,16 @@ export function RsvpForm() {
   const message = useMemo(() => {
     const attending = attendanceOptions.find((item) => item.value === attendance);
     const staying = stayOptions.find((item) => item.value === stay);
+    const unsureAnswer = attendance === "unsure" ? unsureNote.trim() : "";
+    const attendanceLabel = attending
+      ? unsureAnswer
+        ? `${attending.label} — ${unsureAnswer}`
+        : attending.label
+      : "…";
     const lines = [
       `Привет, Арина! Это ${name.trim() || "…"}. Ответ на приглашение на 20 декабря:`,
       "",
-      `• Присутствие: ${attending ? attending.label : "…"}`,
+      `• Присутствие: ${attendanceLabel}`,
     ];
     if (attendance !== "no") {
       lines.push(
@@ -69,7 +76,7 @@ export function RsvpForm() {
     if (wishes.trim()) lines.push(`• Пожелания: ${wishes.trim()}`);
     if (questions.trim()) lines.push(`• Вопросы: ${questions.trim()}`);
     return lines.join("\n");
-  }, [attendance, drinks, food, name, questions, stay, wishes]);
+  }, [attendance, drinks, food, name, questions, stay, unsureNote, wishes]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -132,6 +139,24 @@ export function RsvpForm() {
             </Label>
           ))}
         </RadioGroup>
+        {attendance === "unsure" ? (
+          <div className="flex flex-col gap-2">
+            <Label
+              htmlFor="attendance-unsure-note"
+              className="text-sm text-foreground"
+            >
+              Свой вариант ответа
+            </Label>
+            <Input
+              id="attendance-unsure-note"
+              value={unsureNote}
+              onChange={(event) => setUnsureNote(event.target.value)}
+              placeholder="Дам ответ до 10 декабря"
+              autoComplete="off"
+              className="h-11 border-input bg-background/60"
+            />
+          </div>
+        ) : null}
       </fieldset>
 
       {attendance !== "" && attendance !== "no" ? (
