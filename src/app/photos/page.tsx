@@ -28,9 +28,8 @@ export default function PhotosPage() {
           <span className="text-gilt">Референсы</span>
         </h1>
         <p className="rise rise-2 mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-          Визуальные подсказки по образам и атмосфере вечера: твид, бархат,
-          изумруд и другие детали в духе «Джентльменов» — чтобы собраться было
-          проще.
+          Визуальные подсказки по образам, атмосфере и выбору букета — чтобы
+          собраться на праздник было легче.
         </p>
       </header>
 
