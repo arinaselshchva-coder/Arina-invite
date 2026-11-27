@@ -124,7 +124,7 @@ export default function EssentialsPage() {
       <section className="container pb-16">
         <div className="card-frame flex flex-col items-center gap-4 p-10 text-center">
           <p className="font-display text-2xl text-foreground md:text-3xl">
-            Список собран? Загляните в вишлист или ответьте.
+            Список собран? Загляните в вишлист и не забудьте заполнить анкету.
           </p>
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             Дальше две короткие главы: идеи для подарка и анкета гостя — еда,
