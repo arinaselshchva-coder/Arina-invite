@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 
 const attendanceOptions = [
   { value: "yes", label: "Буду" },
-  { value: "plus-one", label: "Буду с парой" },
-  { value: "no", label: "К сожалению, не смогу" },
+  { value: "no", label: "К сожалению, не смогу быть" },
+  { value: "unsure", label: "Пока не могу сказать точно" },
 ];
 
 const foodOptions = ["Мясо", "Рыба", "Вегетарианское", "Всё подряд"];
