@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MapPin, Send } from "lucide-react";
+import { Camera, Clock, MapPin, Send } from "lucide-react";
 
 import { Logo } from "@/components/logo";
 import { chapters } from "@/lib/navigation";
@@ -54,6 +54,13 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/photos"
+            className="group mt-6 flex items-center gap-3 text-sm text-foreground/80 transition-colors hover:text-foreground"
+          >
+            <Camera className="size-4 text-brass" />
+            <span className="group-hover:text-brass-bright">Фотографии</span>
+          </Link>
         </nav>
 
         <div>

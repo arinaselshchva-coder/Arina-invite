@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Send } from "lucide-react";
+import { Camera, Menu, Send } from "lucide-react";
 
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -65,6 +65,19 @@ export function SiteHeader() {
               {chapter.short}
             </Link>
           ))}
+          <Link
+            href="/photos"
+            aria-current={isActive("/photos") ? "page" : undefined}
+            className={cn(
+              "flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] transition-colors",
+              isActive("/photos")
+                ? "text-brass-bright"
+                : "text-foreground/70 hover:text-foreground"
+            )}
+          >
+            <Camera className="size-3.5 text-brass" />
+            Фото
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -122,6 +135,27 @@ export function SiteHeader() {
                     </Link>
                   </SheetClose>
                 ))}
+                <SheetClose asChild>
+                  <Link
+                    href="/photos"
+                    className={cn(
+                      "-mx-2 flex items-baseline gap-3 rounded-sm border-l-2 px-3 py-3 transition-colors",
+                      isActive("/photos")
+                        ? "border-brass bg-brass/10"
+                        : "border-transparent hover:bg-accent"
+                    )}
+                  >
+                    <Camera className="mt-1 size-4 shrink-0 text-brass" />
+                    <span className="flex flex-col gap-1">
+                      <span className="font-display text-base text-foreground">
+                        Фотографии
+                      </span>
+                      <span className="text-xs leading-relaxed text-muted-foreground">
+                        Альбом вечера — заглядывайте после праздника
+                      </span>
+                    </span>
+                  </Link>
+                </SheetClose>
               </nav>
               <div className="hairline my-6" />
               <a
