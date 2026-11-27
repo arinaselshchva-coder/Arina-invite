@@ -59,7 +59,7 @@ export function SiteFooter() {
             className="group mt-6 flex items-center gap-3 text-sm text-foreground/80 transition-colors hover:text-foreground"
           >
             <Camera className="size-4 text-brass" />
-            <span className="group-hover:text-brass-bright">Фотографии</span>
+            <span className="group-hover:text-brass-bright">Референсы</span>
           </Link>
         </nav>
 

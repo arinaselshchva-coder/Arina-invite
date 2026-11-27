@@ -76,7 +76,7 @@ export function SiteHeader() {
             )}
           >
             <Camera className="size-3.5 text-brass" />
-            Фото
+            Референсы
           </Link>
         </nav>
 
@@ -148,10 +148,10 @@ export function SiteHeader() {
                     <Camera className="mt-1 size-4 shrink-0 text-brass" />
                     <span className="flex flex-col gap-1">
                       <span className="font-display text-base text-foreground">
-                        Фотографии
+                        Референсы
                       </span>
                       <span className="text-xs leading-relaxed text-muted-foreground">
-                        Альбом вечера — заглядывайте после праздника
+                        Визуальные подсказки по образам и атмосфере вечера
                       </span>
                     </span>
                   </Link>
