@@ -8,48 +8,76 @@ import { ChapterPager } from "@/components/chapter-pager";
 export const metadata: Metadata = {
   title: "Глава III · Что взять с собой",
   description:
-    "Короткий список вещей для спа-вечера: купальник, сменная одежда и хорошее настроение.",
+    "Два коротких списка вещей: основной — для всех гостей, дополнительный — для тех, кто остаётся с ночёвкой.",
 };
 
-const must = [
+type ChecklistItem = { title: string; note: string };
+
+const dayItems: ChecklistItem[] = [
   {
     title: "Купальник",
-    note: "спа-зона запланирована на утро, но даже если не остаётесь с ночёвкой — прихватите купальник: вдруг решим воспользоваться хамамом и уличным бассейном-джакузи",
-  },
-  {
-    title: "Сменное бельё и одежда",
-    note: "после бассейна и хамама захочется снова в праздничное",
+    note: "спа-зона запланирована на утро, но купальник стоит взять на случай, если мы решим воспользоваться хамамом и уличным бассейном-джакузи",
   },
   {
     title: "Полотенце и шлёпанцы",
-    note: "можно и свои — надёжнее, чем доверять аренде",
+    note: "на тот же случай",
   },
   {
-    title: "Телефон с полной зарядкой",
-    note: "будет совместное фото всех гостей в финале",
+    title: "Комфортная сменная обувь",
+    note: "для леди: если вы будете на каблуках",
+  },
+  {
+    title: "Косметика",
+    note: "для леди: возьмите пару самых необходимых продуктов, чтобы можно было подкраситься для общей финальной фотографии с тортом в конце вечера",
+  },
+  {
+    title: "Фотоаппарат",
+    note: "если у вас есть обычный или плёночный фотоаппарат, будет супер, если мы сможем сделать побольше памятных кадров",
+  },
+  {
+    title: "Зарядка для телефона",
+    note: "мастхэв!",
+  },
+  {
+    title: "Хорошее настроение",
+    note: "помним, что это наше главное оружие",
   },
 ];
 
-const optional = [
+const overnightItems: ChecklistItem[] = [
   {
-    title: "Небольшой подарок",
-    note: "без обёрток и суеты — главное подписать открытку",
-  },
-  {
-    title: "Запасной носок / колготки",
-    note: "даже не спрашивайте: проверено прошлыми праздниками",
-  },
-  {
-    title: "Средство для снятия макияжа",
-    note: "для тех, кто задержится у бассейна до финала",
+    title: "Сменное бельё и одежда для сна",
+    note: "позаботьтесь о своём комфорте",
   },
 ];
 
-const notNeeded = [
-  "Спиртное с собой — всё для стола уже закуплено",
-  "Тапочки отеля — на месте выдадут свои",
-  "Строгий вечерний наряд: сначала банкет, потом спа",
-];
+function Checklist({
+  items,
+  className,
+}: {
+  items: ChecklistItem[];
+  className: string;
+}) {
+  return (
+    <ul className={className}>
+      {items.map((item) => (
+        <li key={item.title} className="flex items-start gap-4">
+          <span className="mt-1 grid size-5 shrink-0 place-items-center border border-brass/50 bg-brass/10">
+            <Check className="size-3.5 text-brass-bright" />
+          </span>
+          <span>
+            <span className="block font-display text-lg text-foreground">
+              {item.title}
+            </span>
+            <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+              {item.note}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function EssentialsPage() {
   return (
@@ -57,79 +85,31 @@ export default function EssentialsPage() {
       <ChapterHeading
         numeral="III"
         title="Что взять с собой"
-        lead="Вечер в спа-комплексе требует лёгкого чемодана. Вот всё, что действительно понадобится, — остальное уже ждёт на месте."
+        lead="Соберите вещи по двум коротким спискам: основной — для всех гостей, дополнительный — для тех, кто останется с ночёвкой."
       />
 
-      <section className="container grid gap-8 pb-16 lg:grid-cols-2 lg:gap-12">
+      <section className="container flex flex-col gap-8 pb-16">
         <div className="card-frame p-8 md:p-10">
           <p className="text-xs uppercase tracking-[0.28em] text-brass">
-            Обязательно
+            Основной список
           </p>
           <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
-            Короткий и точный список
+            Для тех, кто не остаётся с ночёвкой
           </h2>
-          <ul className="mt-6 space-y-5">
-            {must.map((item) => (
-              <li key={item.title} className="flex items-start gap-4">
-                <span className="mt-1 grid size-5 shrink-0 place-items-center border border-brass/50 bg-brass/10">
-                  <Check className="size-3.5 text-brass-bright" />
-                </span>
-                <span>
-                  <span className="block font-display text-lg text-foreground">
-                    {item.title}
-                  </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                    {item.note}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <Checklist
+            items={dayItems}
+            className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2"
+          />
         </div>
 
-        <div className="flex flex-col gap-8">
-          <div className="card-frame p-8 md:p-10">
-            <p className="text-xs uppercase tracking-[0.28em] text-brass">
-              По желанию
-            </p>
-            <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
-              Если помещается в сумку
-            </h2>
-            <ul className="mt-6 space-y-4">
-              {optional.map((item) => (
-                <li key={item.title} className="flex items-start gap-4">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brass" />
-                  <span>
-                    <span className="block text-base text-foreground">
-                      {item.title}
-                    </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
-                      {item.note}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="card-frame border-brass/25 p-8 md:p-10">
-            <p className="text-xs uppercase tracking-[0.28em] text-brass">
-              Можно не брать
-            </p>
-            <ul className="mt-6 space-y-3">
-              {notNeeded.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
-                >
-                  <span className="mt-2 h-px w-4 shrink-0 bg-brass/60" />
-                  <span className="line-through decoration-brass/40">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="card-frame border-brass/25 p-8 md:p-10">
+          <p className="text-xs uppercase tracking-[0.28em] text-brass">
+            Дополнительный список
+          </p>
+          <h2 className="mt-4 font-display text-2xl text-foreground md:text-3xl">
+            Для тех, кто остаётся с ночёвкой
+          </h2>
+          <Checklist items={overnightItems} className="mt-6 space-y-5" />
         </div>
       </section>
 
