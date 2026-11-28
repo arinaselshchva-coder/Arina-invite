@@ -22,18 +22,20 @@ const attendanceOptions = [
 
 const foodOptions = ["Мясо", "Рыба", "Вегетарианское", "Всё подряд"];
 
-const drinkOptions = [
-  "Красное вино",
-  "Белое вино",
-  "Виски",
-  "Джин-тоник",
-  "Безалкогольное",
+const alcoholOptions = ["Вино", "Шампанское", "Пиво", "Сидр"];
+
+const allergyOptions = [
+  { value: "no", label: "Нет" },
+  { value: "yes", label: "Да" },
 ];
 
 const stayOptions = [
-  { value: "stay", label: "Останусь с ночёвкой" },
-  { value: "no-stay", label: "Без ночёвки, вернусь домой" },
-  { value: "unsure", label: "Пока не решил(а)" },
+  { value: "stay", label: "Да, останусь" },
+  { value: "no-stay", label: "Нет, не останусь" },
+  {
+    value: "home-spa",
+    label: "Уеду ночевать домой, но вернусь утром в спа",
+  },
 ];
 
 function toggle(list: string[], value: string) {
@@ -47,8 +49,12 @@ export function RsvpForm() {
   const [attendance, setAttendance] = useState<string>("");
   const [unsureNote, setUnsureNote] = useState("");
   const [food, setFood] = useState<string[]>([]);
-  const [drinks, setDrinks] = useState<string[]>([]);
-  const [stay, setStay] = useState<string>("no-stay");
+  const [allergy, setAllergy] = useState<string>("");
+  const [allergyNote, setAllergyNote] = useState("");
+  const [softNote, setSoftNote] = useState("");
+  const [alcohol, setAlcohol] = useState<string[]>([]);
+  const [alcoholNote, setAlcoholNote] = useState("");
+  const [stay, setStay] = useState<string>("");
   const [wishes, setWishes] = useState("");
   const [questions, setQuestions] = useState("");
 
@@ -67,16 +73,40 @@ export function RsvpForm() {
       `• Присутствие: ${attendanceLabel}`,
     ];
     if (attendance !== "no") {
+      const allergyLabel =
+        allergy === "no"
+          ? "нет"
+          : allergy === "yes"
+            ? `да — ${allergyNote.trim()}`
+            : "не указал(а)";
+      const alcoholAnswers = alcoholNote.trim()
+        ? [...alcohol, alcoholNote.trim()]
+        : alcohol;
       lines.push(
         `• Еда: ${food.length ? food.join(", ") : "не выбрал(а)"}`,
-        `• Напитки: ${drinks.length ? drinks.join(", ") : "не выбрал(а)"}`,
+        `• Аллергия: ${allergyLabel}`,
+        `• Безалкогольное: ${softNote.trim() || "не указал(а)"}`,
+        `• Алкоголь: ${alcoholAnswers.length ? alcoholAnswers.join(", ") : "не выбрал(а)"}`,
         `• Ночёвка: ${staying ? staying.label : "…"}`
       );
     }
     if (wishes.trim()) lines.push(`• Пожелания: ${wishes.trim()}`);
     if (questions.trim()) lines.push(`• Вопросы: ${questions.trim()}`);
     return lines.join("\n");
-  }, [attendance, drinks, food, name, questions, stay, unsureNote, wishes]);
+  }, [
+    alcohol,
+    alcoholNote,
+    allergy,
+    allergyNote,
+    attendance,
+    food,
+    name,
+    questions,
+    softNote,
+    stay,
+    unsureNote,
+    wishes,
+  ]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -86,6 +116,16 @@ export function RsvpForm() {
     }
     if (!attendance) {
       toast.error("Подскажите, сможете ли прийти.");
+      return;
+    }
+    if (attendance !== "no" && allergy === "yes" && !allergyNote.trim()) {
+      toast.error(
+        "Вы выбрали «да» — напишите, какие продукты исключить из меню."
+      );
+      return;
+    }
+    if (attendance !== "no" && !stay) {
+      toast.error("Подскажите, останетесь ли вы с ночёвкой.");
       return;
     }
     window.open(rsvpDeepLink(message), "_blank", "noopener,noreferrer");
