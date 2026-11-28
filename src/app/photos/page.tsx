@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Camera, Flower2, Send, Shirt } from "lucide-react";
 
 import { telegramChatUrl } from "@/lib/event";
@@ -101,7 +102,15 @@ export default function PhotosPage() {
             </p>
             <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Вдохновение для нарядов: твид, бархат и изумруд — настроение
-              вечера в духе «Джентльменов».
+              вечера в духе «Джентльменов». Напоминаю, что подробное описание
+              дресс-кода вы можете прочитать во{" "}
+              <Link
+                href="/dress-code"
+                className="text-brass-bright underline-offset-4 hover:underline"
+              >
+                второй главе
+              </Link>
+              .
             </p>
           </div>
           {looks.length > 0 ? (
