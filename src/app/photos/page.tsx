@@ -15,7 +15,28 @@ type Reference = { src: string; alt: string; caption?: string };
 // Чтобы добавить референсы: положите файлы в папку public/references и
 // допишите строки вида { src: "/references/имя-файла.jpg", alt: "Описание" }
 // в нужный список — looks для образов, flowers для цветов.
-const looks: Reference[] = [];
+const looks: Reference[] = [
+  {
+    src: "/references/look-1.jpg",
+    alt: "Элегантный вечерний образ в духе голливудского чёрного галстука",
+  },
+  {
+    src: "/references/look-2.jpg",
+    alt: "Наряд гостя в винных оттенках — коктейльный дресс-код",
+  },
+  {
+    src: "/references/look-3.jpg",
+    alt: "Сочетание бордового и коричневого в образе гостя",
+  },
+  {
+    src: "/references/look-4.jpg",
+    alt: "Осенняя палитра в деталях наряда",
+  },
+  {
+    src: "/references/look-5.jpg",
+    alt: "Вечерний образ в тёплых тонах",
+  },
+];
 const flowers: Reference[] = [];
 
 function ReferenceGrid({ items }: { items: Reference[] }) {
