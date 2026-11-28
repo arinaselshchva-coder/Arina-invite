@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Send } from "lucide-react";
+import { Heart, Send } from "lucide-react";
 
 import { ChapterHeading } from "@/components/chapter-heading";
 import { ChapterPager } from "@/components/chapter-pager";
@@ -82,6 +82,28 @@ export default function RsvpPage() {
             </p>
           </div>
         </aside>
+      </section>
+
+      <section className="container pb-16">
+        <div className="card-frame mx-auto flex max-w-2xl flex-col gap-5 p-8 md:p-10">
+          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-brass">
+            <Heart className="size-4 text-brass-bright" />
+            Пара слов от Арины
+          </p>
+          <p className="font-display text-xl leading-relaxed text-foreground md:text-2xl">
+            Спасибо, что уделили минуту анкете. С вашими ответами я соберу
+            стол, напитки и спа-день так, чтобы каждому гостю было хорошо.
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Этот юбилей — вечер для самых близких, поэтому жду вас 20 декабря
+            с хорошим настроением: твид, бархат и изумруд — по желанию, а
+            заботиться об остальном буду я. Если что-то забыли написать —
+            просто отправьте мне сообщение.
+          </p>
+          <p className="font-display text-lg text-brass-bright">
+            До встречи, ваша Арина
+          </p>
+        </div>
       </section>
 
       <ChapterPager currentHref="/rsvp" />
