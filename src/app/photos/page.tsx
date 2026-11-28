@@ -38,7 +38,16 @@ const looks: Reference[] = [
     alt: "Вечерний образ в тёплых тонах",
   },
 ];
-const flowers: Reference[] = [];
+const flowers: Reference[] = [
+  {
+    src: "/references/flower-1.jpg",
+    alt: "Нежный букет в розовых тонах",
+  },
+  {
+    src: "/references/flower-2.jpg",
+    alt: "Небольшой нежный букет",
+  },
+];
 
 function ReferenceGrid({ items }: { items: Reference[] }) {
   return (
