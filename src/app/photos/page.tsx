@@ -47,6 +47,14 @@ const flowers: Reference[] = [
     src: "/references/flower-2.jpg",
     alt: "Небольшой букет с колокольчиками",
   },
+  {
+    src: "/references/flower-3.jpg",
+    alt: "Нежно-розовый букет с пышными бутонами",
+  },
+  {
+    src: "/references/flower-4.jpg",
+    alt: "Яркий разноцветный букет",
+  },
 ];
 
 function ReferenceGrid({ items }: { items: Reference[] }) {
