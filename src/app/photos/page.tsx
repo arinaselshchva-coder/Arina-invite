@@ -45,7 +45,7 @@ const flowers: Reference[] = [
   },
   {
     src: "/references/flower-2.jpg",
-    alt: "Небольшой нежный букет",
+    alt: "Небольшой букет с колокольчиками",
   },
 ];
 
