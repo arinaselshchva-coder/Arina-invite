@@ -257,8 +257,8 @@ export function RsvpForm() {
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Прошу выбрать слабоалкогольные напитки — такие как вино,
                 шампанское, пиво, сидр — и написать точное количество:
-                алкоголь покупается индивидуально на каждого гостя. Укажите
-                не просто напиток, но и точное название.
+                алкоголь будет покупаться индивидуально на каждого гостя.
+                Укажите не просто напиток, но и точное название.
               </p>
               <div className="flex flex-col gap-2">
                 <Label htmlFor="alcohol-note" className="text-sm text-foreground">
@@ -330,7 +330,7 @@ export function RsvpForm() {
             id="wishes"
             value={wishes}
             onChange={(event) => setWishes(event.target.value)}
-            placeholder="Музыка, тосты, аллергии — всё, что стоит знать заранее"
+            placeholder="Музыка, тосты, поздравления — всё, что стоит знать заранее"
             rows={3}
             className="bg-background/60"
           />
@@ -343,7 +343,7 @@ export function RsvpForm() {
             id="questions"
             value={questions}
             onChange={(event) => setQuestions(event.target.value)}
-            placeholder="Трансфер, тайминг, детали дресс-кода…"
+            placeholder="Еда, тайминг, детали дресс-кода"
             rows={3}
             className="bg-background/60"
           />
