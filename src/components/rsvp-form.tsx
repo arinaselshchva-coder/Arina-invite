@@ -307,7 +307,7 @@ export function RsvpForm() {
                 id="departure-time"
                 value={departure}
                 onChange={(event) => setDeparture(event.target.value)}
-                placeholder="Например, около 23:00"
+                placeholder="около 23:00"
                 autoComplete="off"
                 className="h-11 border-input bg-background/60"
               />
