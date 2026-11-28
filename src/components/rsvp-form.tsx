@@ -183,7 +183,7 @@ export function RsvpForm() {
         ) : null}
       </fieldset>
 
-      {attendance !== "" && attendance !== "no" ? (
+      {attendance !== "no" ? (
         <>
           <Separator className="my-8 bg-brass/15" />
 
