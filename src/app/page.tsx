@@ -36,8 +36,8 @@ export default function HomePage() {
 
           <div className="flex flex-col gap-6">
             <h1 className="rise rise-1 max-w-3xl font-display text-5xl leading-[1.05] text-foreground md:text-7xl">
-              <span className="text-gilt">Арина</span> приглашает на свой
-              день рождения
+              <span className="text-gilt">Арина</span> приглашает Вас на свой
+              ЮБИЛЕЙ
             </h1>
             <p className="rise rise-2 max-w-xl text-base leading-relaxed text-foreground/80 md:text-lg">
               Один вечер в духе сериала «Джентльмены» от Гая Ричи: изысканная
