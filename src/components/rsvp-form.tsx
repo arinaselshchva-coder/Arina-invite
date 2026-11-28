@@ -55,6 +55,7 @@ export function RsvpForm() {
   const [alcohol, setAlcohol] = useState<string[]>([]);
   const [alcoholNote, setAlcoholNote] = useState("");
   const [stay, setStay] = useState<string>("");
+  const [departure, setDeparture] = useState("");
   const [wishes, setWishes] = useState("");
   const [questions, setQuestions] = useState("");
 
@@ -87,7 +88,8 @@ export function RsvpForm() {
         `• Аллергия: ${allergyLabel}`,
         `• Безалкогольное: ${softNote.trim() || "не указал(а)"}`,
         `• Алкоголь: ${alcoholAnswers.length ? alcoholAnswers.join(", ") : "не выбрал(а)"}`,
-        `• Ночёвка: ${staying ? staying.label : "…"}`
+        `• Ночёвка: ${staying ? staying.label : "…"}`,
+        ...(departure.trim() ? [`• Отъезд: ${departure.trim()}`] : [])
       );
     }
     if (wishes.trim()) lines.push(`• Пожелания: ${wishes.trim()}`);
@@ -99,6 +101,7 @@ export function RsvpForm() {
     allergy,
     allergyNote,
     attendance,
+    departure,
     food,
     name,
     questions,
@@ -225,27 +228,109 @@ export function RsvpForm() {
 
           <fieldset className="mt-8 flex flex-col gap-4">
             <legend className="text-xs uppercase tracking-[0.28em] text-brass">
-              4 · Напитки
+              4 · Аллергия
             </legend>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {drinkOptions.map((option) => (
+            <p className="text-sm text-foreground">
+              Есть ли у вас пищевая аллергия или продукты, которые вы не едите?
+            </p>
+            <RadioGroup
+              value={allergy}
+              onValueChange={setAllergy}
+              className="gap-3"
+            >
+              {allergyOptions.map((option) => (
                 <Label
-                  key={option}
-                  className="flex cursor-pointer items-center gap-3 border border-brass/20 px-4 py-3 text-sm text-foreground/85 transition-colors hover:border-brass/50 hover:bg-brass/5"
+                  key={option.value}
+                  htmlFor={`allergy-${option.value}`}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 border border-brass/20 px-4 py-3 text-sm text-foreground/85 transition-colors hover:border-brass/50 hover:bg-brass/5",
+                    allergy === option.value && "border-brass/60 bg-brass/10"
+                  )}
                 >
-                  <Checkbox
-                    checked={drinks.includes(option)}
-                    onCheckedChange={() => setDrinks(toggle(drinks, option))}
+                  <RadioGroupItem
+                    id={`allergy-${option.value}`}
+                    value={option.value}
                   />
-                  {option}
+                  {option.label}
                 </Label>
               ))}
+            </RadioGroup>
+            {allergy === "yes" ? (
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="allergy-note" className="text-sm text-foreground">
+                  Что исключить из меню
+                </Label>
+                <Input
+                  id="allergy-note"
+                  value={allergyNote}
+                  onChange={(event) => setAllergyNote(event.target.value)}
+                  placeholder="Например, орехи и морепродукты"
+                  autoComplete="off"
+                  className="h-11 border-input bg-background/60"
+                />
+              </div>
+            ) : null}
+          </fieldset>
+
+          <fieldset className="mt-8 flex flex-col gap-4">
+            <legend className="text-xs uppercase tracking-[0.28em] text-brass">
+              5 · Напитки
+            </legend>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="soft-drinks" className="text-sm text-foreground">
+                Что предпочитаете пить б/а?
+              </Label>
+              <Input
+                id="soft-drinks"
+                value={softNote}
+                onChange={(event) => setSoftNote(event.target.value)}
+                placeholder="Например, лимонад, морс, кофе"
+                autoComplete="off"
+                className="h-11 border-input bg-background/60"
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <Label className="text-sm text-foreground">
+                Какой будете пить алкоголь?
+              </Label>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Прошу выбрать слабоалкогольные напитки — такие как вино,
+                шампанское, пиво, сидр — и написать точное количество:
+                алкоголь покупается индивидуально на каждого гостя.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {alcoholOptions.map((option) => (
+                  <Label
+                    key={option}
+                    className="flex cursor-pointer items-center gap-3 border border-brass/20 px-4 py-3 text-sm text-foreground/85 transition-colors hover:border-brass/50 hover:bg-brass/5"
+                  >
+                    <Checkbox
+                      checked={alcohol.includes(option)}
+                      onCheckedChange={() => setAlcohol(toggle(alcohol, option))}
+                    />
+                    {option}
+                  </Label>
+                ))}
+              </div>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="alcohol-note" className="text-sm text-foreground">
+                  Свой вариант и количество
+                </Label>
+                <Input
+                  id="alcohol-note"
+                  value={alcoholNote}
+                  onChange={(event) => setAlcoholNote(event.target.value)}
+                  placeholder="Например, пара бокалов вина и сидр"
+                  autoComplete="off"
+                  className="h-11 border-input bg-background/60"
+                />
+              </div>
             </div>
           </fieldset>
 
           <fieldset className="mt-8 flex flex-col gap-4">
             <legend className="text-xs uppercase tracking-[0.28em] text-brass">
-              5 · Ночёвка
+              6 · Ночёвка
             </legend>
             <RadioGroup value={stay} onValueChange={setStay} className="gap-3">
               {stayOptions.map((option) => (
@@ -262,6 +347,23 @@ export function RsvpForm() {
                 </Label>
               ))}
             </RadioGroup>
+            <div className="flex flex-col gap-2">
+              <Label
+                htmlFor="departure-time"
+                className="text-sm text-foreground"
+              >
+                Во сколько вы планируете уехать с праздника, если не остаетесь
+                на ночевку?
+              </Label>
+              <Input
+                id="departure-time"
+                value={departure}
+                onChange={(event) => setDeparture(event.target.value)}
+                placeholder="Например, около 23:00"
+                autoComplete="off"
+                className="h-11 border-input bg-background/60"
+              />
+            </div>
           </fieldset>
         </>
       ) : null}
@@ -270,7 +372,7 @@ export function RsvpForm() {
 
       <fieldset className="flex flex-col gap-5">
         <legend className="text-xs uppercase tracking-[0.28em] text-brass">
-          {attendance === "no" ? "3" : "6"} · Пожелания и вопросы
+          {attendance === "no" ? "3" : "7"} · Пожелания и вопросы
         </legend>
         <div className="flex flex-col gap-2">
           <Label htmlFor="wishes" className="text-sm text-foreground">
