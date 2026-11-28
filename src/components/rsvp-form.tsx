@@ -268,7 +268,7 @@ export function RsvpForm() {
                   id="alcohol-note"
                   value={alcoholNote}
                   onChange={(event) => setAlcoholNote(event.target.value)}
-                  placeholder="Например: вино белое сухое «Riesling» 1 бутылка, пиво Corona Extra 1 бутылка"
+                  placeholder="вино белое сухое «Riesling» 1 бутылка, пиво Corona Extra 1 бутылка"
                   autoComplete="off"
                   className="h-11 border-input bg-background/60"
                 />
