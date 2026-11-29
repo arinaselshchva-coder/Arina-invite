@@ -40,10 +40,6 @@ const looks: Reference[] = [
 ];
 const flowers: Reference[] = [
   {
-    src: "/references/flower-1.jpg",
-    alt: "Нежный букет в розовых тонах",
-  },
-  {
     src: "/references/flower-2.jpg",
     alt: "Небольшой букет с колокольчиками",
   },
@@ -54,6 +50,10 @@ const flowers: Reference[] = [
   {
     src: "/references/flower-4.jpg",
     alt: "Яркий разноцветный букет",
+  },
+  {
+    src: "/references/flower-1.jpg",
+    alt: "Нежный букет в розовых тонах",
   },
 ];
 
