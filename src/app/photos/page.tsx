@@ -168,8 +168,8 @@ export default function PhotosPage() {
             Обсудить образ или букет
           </h2>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            Если хотите согласовать наряд или подарок заранее — напишите Арине,
-            она подскажет.
+            Если хотите согласовать наряд или подарок заранее — напишите
+            Арине, она подскажет. Люблю вас!
           </p>
           <a
             href={telegramChatUrl}
