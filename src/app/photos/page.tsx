@@ -169,7 +169,7 @@ export default function PhotosPage() {
           </h2>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
             Если хотите согласовать наряд или подарок заранее — напишите
-            Арине, она подскажет. Люблю вас!
+            Арине, она подскажет.
           </p>
           <a
             href={telegramChatUrl}
